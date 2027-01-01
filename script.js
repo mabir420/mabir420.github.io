@@ -31,12 +31,15 @@ const observer = new IntersectionObserver((entries) => {
     threshold: 0.1
 });
             
-revealItems.forEach(item => {
-    item.style.opacity = "0";
-    item.style.transform = "translateY(40px)";
-    item.style.transition = ".8s ease-out";
-    observer.observe(item);
-});
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && "IntersectionObserver" in window) {
+    revealItems.forEach(item => {
+        item.style.opacity = "0";
+        item.style.transform = "translateY(40px)";
+        item.style.transition = ".8s ease-out";
+        observer.observe(item);
+    });
+}
 
 // ===============================
 // Typing Effect
@@ -54,7 +57,7 @@ function typeEffect() {
     if (!typingSpan) return;
     
     if (charIndex < texts[textIndex].length) {
-        typingSpan.innerHTML += texts[textIndex].charAt(charIndex);
+        typingSpan.textContent += texts[textIndex].charAt(charIndex);
         charIndex++;
         setTimeout(typeEffect, 100);
     } else {
@@ -64,7 +67,7 @@ function typeEffect() {
 
 function eraseEffect() {
     if (charIndex > 0) {
-        typingSpan.innerHTML = texts[textIndex].substring(0, charIndex - 1);
+        typingSpan.textContent = texts[textIndex].substring(0, charIndex - 1);
         charIndex--;
         setTimeout(eraseEffect, 50);
     } else {
@@ -171,33 +174,11 @@ window.addEventListener('load', function() {
     }
 });
 
-// ===============================
-// Skills Dynamic Width Animation
-// ===============================
-const skillSection = document.querySelector("#skills");
-const progressBars = document.querySelectorAll(".progress-bar");
-let skillsAnimated = false;
-
-window.addEventListener("scroll", () => {
-    if (!skillSection || skillsAnimated) return;
-
-    const sectionTop = skillSection.getBoundingClientRect().top;
-    if (sectionTop < window.innerHeight - 100) {
-        progressBars.forEach(bar => {
-            const width = bar.dataset.width;
-            if (width) {
-                bar.style.width = width;
-            }
-        });
-        skillsAnimated = true;
-    }
-});
-
 // Active Navigation Highlight
 document.querySelectorAll("nav a").forEach(link => {
     link.addEventListener("click", function (e) {
 
-        const href = this.getAttribute("href");
+        const href = this.getAttribute("href") || "";
 
         // Same page section scroll
         if (href.startsWith("#")) {
@@ -217,12 +198,30 @@ document.querySelectorAll("nav a").forEach(link => {
 
     });
 });
-console.log("%cMAHA Portfolio Loaded Successfully", "color:#00ff99;font-size:16px;font-weight:bold;");
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
-if(menuBtn){
-    menuBtn.addEventListener("click",()=>{
-        navLinks.classList.toggle("show");
+if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("show");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuBtn.setAttribute("aria-expanded", "false");
+    }));
+}
+
+// Footer year, back-to-top (golden), service worker — all pages
+document.querySelectorAll(".year").forEach(el => { el.textContent = new Date().getFullYear(); });
+const backTop = document.getElementById("backTop");
+if (backTop) {
+    window.addEventListener("scroll", () => {
+        backTop.style.display = window.scrollY > 400 ? "block" : "none";
+    }, { passive: true });
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
 }
