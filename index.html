@@ -213,12 +213,13 @@
     <section class="contact" id="contact">
         <h2>Contact Me</h2>
         <form id="contact-form">
-            <input type="text" id="name" placeholder="Your Name" required>
-            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your Name" required>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="Your Email" required>
             <input type="text" id="website" name="website" style="display:none" tabindex="-1" autocomplete="off">
-            <textarea id="message" placeholder="Message" required></textarea>
+            <textarea id="message" name="message" placeholder="Message" required></textarea>
             <button type="submit">Send Message</button>
             <div id="status" style="margin-top: 15px; font-weight: bold; text-align: center; color: #fff;"></div>
+            <p style="text-align:center;margin-top:12px">Direct: <a href="mailto:Mdahshanulhoq@gmail.com" style="color:#f5b82e">Mdahshanulhoq@gmail.com</a> &nbsp;|&nbsp; <a href="https://wa.me/8801705289798" target="_blank" rel="noopener noreferrer" style="color:#25D366">WhatsApp</a></p>
         </form>
     </section>
 

@@ -106,38 +106,47 @@ if (galleryImages.length && lightbox && lightboxImg && closeBtn) {
 }
 
 // ===============================
-// EmailJS Form Integration
+// EmailJS Form Integration (with mailto / WhatsApp fallback)
 // ===============================
-if (typeof emailjs !== "undefined") {
-    emailjs.init("NJ3L7oc4K72PMYC0e");
-}
-
 const contactForm = document.getElementById("contact-form");
 const statusDiv = document.getElementById("status");
+const CONTACT_EMAIL = "Mdahshanulhoq@gmail.com";
 
 if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
+    contactForm.addEventListener("submit", async function (e) {
         e.preventDefault();
-
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+        const honeypot = document.getElementById("website");
+        if (honeypot && honeypot.value) return;
         if (statusDiv) statusDiv.innerHTML = "Sending...";
 
-        emailjs.send(
-            "service_0c4p277",
-            "template_prx0bjq",
-            {
-                name: document.getElementById("name").value,
-                email: document.getElementById("email").value,
-                message: document.getElementById("message").value
-            }
-        )
-        .then(() => {
+        const subject = encodeURIComponent("Website message from " + name);
+        const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
+        const mailto = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+        const whatsapp = "https://wa.me/8801705289798?text=" + encodeURIComponent("Assalamualaikum, I am " + name + " (" + email + "). " + message);
+
+        function showFallback() {
+            if (statusDiv) statusDiv.innerHTML =
+                "Message ready — tap to send: " +
+                '<a href="' + mailto + '" style="color:#f5b82e;text-decoration:underline">Send via Email</a>' +
+                ' &nbsp;|&nbsp; <a href="' + whatsapp + '" target="_blank" rel="noopener noreferrer" style="color:#25D366;text-decoration:underline">Send via WhatsApp</a>';
+        }
+
+        try {
+            if (typeof emailjs === "undefined") throw new Error("EmailJS not loaded");
+            emailjs.init({ publicKey: "NJ3L7oc4K72PMYC0e" });
+            await emailjs.send("service_0c4p277", "template_prx0bjq", {
+                name: name, from_name: name, email: email, from_email: email,
+                reply_to: email, message: message, to_email: CONTACT_EMAIL
+            });
             if (statusDiv) statusDiv.innerHTML = "✅ Message Sent Successfully!";
             contactForm.reset();
-        })
-        .catch((error) => {
+        } catch (error) {
             console.error("EmailJS Error:", error);
-            if (statusDiv) statusDiv.innerHTML = "❌ Failed to send message.";
-        });
+            showFallback();
+        }
     });
 }
 
