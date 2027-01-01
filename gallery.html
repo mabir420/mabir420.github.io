@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery - Ahshanul Hoq Abir</title>
+    <meta name="description" content="Photography gallery of Mohammad Ahshanul Hoq — nature, mosque and moonlit moments from Bangladesh and Ajman, UAE.">
+    <meta property="og:title" content="Gallery | MAHA">
+    <meta property="og:image" content="https://ahshanulhoq.com/photo1.jpg">
+    <link rel="canonical" href="https://ahshanulhoq.com/gallery.html">
+    <link rel="icon" type="image/png" href="favicon.png">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+<header><h2 class="logo"><a href="index.html" style="color:inherit;text-decoration:none">MAHA</a></h2><button class="menu-btn" id="menuBtn">☰</button><nav class="navbar"><ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#contact">Contact</a></li></ul></nav></header>
 
 <section class="gallery">
 
@@ -22,7 +28,7 @@
 
         <div class="photo-card">
        
-     <img src="photo1.jpg" alt="Nature Photography" onclick="openImage(this.src)">     
+     <img loading="lazy" src="photo1.jpg" alt="Nature Photography" onclick="openImage(this.src)">     
             
             <h3>Nature Beauty</h3>
           
@@ -36,20 +42,20 @@ A beautiful moment captured from my love for nature and photography.
 
         <div class="photo-card">
             
-        <img src="photo2.jpg" alt="Nature Photography" onclick="openImage(this.src)">
+        <img loading="lazy" src="photo2.jpg" alt="Nature Photography" onclick="openImage(this.src)">
             
             <h3>চাঁদের আলোয় ভেজা</h3>
 
 <p>
 📅 Date: ২০২৪<br>
-📍 Location: আজমান, আরাব আমিরাত<br><br>
+📍 Location: আজমান, আরব আমিরাত<br><br>
 
 কোন এক জ্যৈাৎস্না স্নাত রাতে জ্যৈাৎস্নায় ভেজার মূহুর্তে।
 </p>
         </div>
 <div class="photo-card">
             
-        <img src="abir4.jpg" alt="Nature Photography" onclick="openImage(this.src)">
+        <img loading="lazy" src="abir4.jpg" alt="Nature Photography" onclick="openImage(this.src)">
             
             <h3>"Green, clouds and spirituality"
 
@@ -65,10 +71,9 @@ A beautiful moment captured from my love for nature and photography.
         </div>
           <div class="photo-card">
        
-     <img src="abir3.jpg" alt="Nature Photography" onclick="openImage(this.src)">     
+     <img loading="lazy" src="abir3.jpg" alt="Nature Photography" onclick="openImage(this.src)">     
             
-            <h3>Nature Beauty</h3>
-          
+            <h3>Mosque &amp; Sky</h3>
 <p>
 📅 Date: 2018<br>
 📍 Location:Anis Bari Jame Mosjid,Nalua,Chattogram, Bangladesh<br><br>
@@ -78,9 +83,9 @@ A beautiful moment captured from my love for nature and photography.
     </div>
    <div class="photo-card">
        
-     <img src="abir2.jpg" alt="Nature Photography" onclick="openImage(this.src)">     
+     <img loading="lazy" src="abir2.jpg" alt="Nature Photography" onclick="openImage(this.src)">     
             
-            <h3>Paddy fild</h3>
+            <h3>Paddy Field</h3>
           
 <p>
 📅 Date: 2018<br>
@@ -103,8 +108,7 @@ The natural beauty of paddy fields.
   </a>
 </div>
 
-</body>
-</html>
+
 <div id="imageViewer" class="image-viewer" onclick="closeImage()">
     <img id="fullImage">
 </div>
@@ -119,3 +123,7 @@ function closeImage(){
     document.getElementById("imageViewer").style.display="none";
 }
 </script>
+
+<footer class="footer"><h2>MAHA</h2><p>Let's connect on social media!</p><div class="footer-social-links"><a href="https://www.facebook.com/ahoqabir" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.instagram.com/ahoqabir" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.tiktok.com/@wisdom.court" target="_blank" rel="noopener noreferrer">TikTok</a> · <a href="https://github.com/mabir420" target="_blank" rel="noopener noreferrer">GitHub</a></div><p class="copyright">© <script>document.write(new Date().getFullYear())</script> MAHA | All Rights Reserved.</p></footer><script src="script.js"></script>
+</body>
+</html>

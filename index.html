@@ -9,7 +9,7 @@
     <meta name="description" content="Official portfolio of Mohammad Ahshanul Hoq (MAHA). Business professional, portfolio, skills, projects and contact information.">
     <meta property="og:title" content="Mohammad Ahshanul Hoq (MAHA)">
     <meta property="og:description" content="Official portfolio website of Mohammad Ahshanul Hoq.">
-    <meta property="og:image" content="profile.jpg">
+    <meta property="og:image" content="https://ahshanulhoq.com/profile.jpg">
     <meta property="og:url" content="https://ahshanulhoq.com/">
     <meta property="og:type" content="website">
 
@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a0a">
 
     <script type="application/ld+json">
     {
@@ -63,6 +65,10 @@
                 <li><a href="about.html">About</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="#skills">Skills</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="#pages">Pages</a></li>
+                <li><a href="#contact">Contact</a></li>
                 </ul>
         </nav>
     </header>
@@ -161,15 +167,15 @@
         <h2>My Projects</h2>
         <div class="project-container">
             <div class="project-card">
-                <img src="project1.jpg" alt="Portfolio Website">
+                <img loading="lazy" src="project1.jpg" alt="Portfolio Website">
                 <div class="project-content">
                     <h3>Personal Portfolio</h3>
                     <p>Modern responsive portfolio website.</p>
-                    <a href="#">Personal Information</a>
+                    <a href="about.html">Personal Information</a>
                 </div>
             </div>
             <div class="project-card">
-                <img src="project2.jpg" alt="Personal Website">
+                <img loading="lazy" src="project2.jpg" alt="Personal Website">
                 <div class="project-content">
                     <h3>Personal Website</h3>
                     <p>Clean minimal landing website.</p> 
@@ -177,7 +183,7 @@
                 </div>
             </div>
             <div class="project-card">
-                <img src="project3.jpg" alt="Landing Page">
+                <img loading="lazy" src="project3.jpg" alt="Landing Page">
                 <div class="project-content">
                     <h3>Landing Page</h3>
                     <p>A moonlit night in the rain, Ajman, UAE</p>
@@ -187,11 +193,23 @@
         </div>
     </section>
 
+    
+    <section class="services" id="pages">
+        <h2>My Pages &amp; Business</h2>
+        <div class="cards">
+            <div class="card"><i class="fab fa-facebook"></i><h3>প্রজ্ঞার দরবার</h3><p>Islamic history, Muslim scholar biographies &amp; wisdom — daily videos.</p><a href="https://www.facebook.com/profile.php?id=61597480160121" target="_blank" rel="noopener noreferrer">Visit Page</a></div>
+            <div class="card"><i class="fas fa-feather"></i><h3>অবাধ্য ঘুড়ি</h3><p>Stories, quotes and Reels — মুক্ত আকাশে ওড়ার গল্প।</p><a href="https://www.facebook.com/profile.php?id=61556934741016" target="_blank" rel="noopener noreferrer">Visit Page</a></div>
+            <div class="card"><i class="fab fa-tiktok"></i><h3>Wisdom Court</h3><p>ইসলামিক ইতিহাস, জীবনী ও প্রজ্ঞার বাণী — প্রতিদিন নতুন ভিডিও।</p><a href="https://www.tiktok.com/@wisdom.court" target="_blank" rel="noopener noreferrer">@wisdom.court</a></div>
+            <div class="card"><i class="fas fa-tools"></i><h3>Saira Enterprise</h3><p>সব ধরনের স্যানিটারি, ইলেকট্রিক ও হার্ডওয়্যারের মালামাল।</p><a href="#contact">Contact for Order</a></div>
+        </div>
+    </section>
+
     <section class="contact" id="contact">
         <h2>Contact Me</h2>
         <form id="contact-form">
             <input type="text" id="name" placeholder="Your Name" required>
             <input type="email" id="email" placeholder="Your Email" required>
+            <input type="text" id="website" name="website" style="display:none" tabindex="-1" autocomplete="off">
             <textarea id="message" placeholder="Message" required></textarea>
             <button type="submit">Send Message</button>
             <div id="status" style="margin-top: 15px; font-weight: bold; text-align: center; color: #fff;"></div>
@@ -208,7 +226,7 @@
             <a href="https://www.tiktok.com/@ahshan_abir" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
             <a href="https://github.com/mabir420" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
         </div>
-        <p class="copyright">© 2026 MAHA | All Rights Reserved.</p>
+        <p class="copyright">© <span id="year">2027</span> MAHA | All Rights Reserved.</p>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
@@ -231,5 +249,7 @@
             }
         });
     </script>
+<button id="backTop" aria-label="Back to top" style="display:none;position:fixed;right:18px;bottom:90px;z-index:999;background:#f5b82e;color:#000;border:none;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer">↑</button>
+<script>document.getElementById("year").textContent=new Date().getFullYear();var bt=document.getElementById("backTop");window.addEventListener("scroll",function(){bt.style.display=window.scrollY>400?"block":"none"});bt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 </body>
 </html>
