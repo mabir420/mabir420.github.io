@@ -758,3 +758,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Pages & Business: previous small round centered style */
+#pages .card{text-align:center}
+#pages .card img.card-logo,#pages .card img.card-profile{width:96px!important;height:96px!important;max-width:96px!important;object-fit:cover;border-radius:50%!important;margin:0 auto 14px!important;display:block!important;border:2px solid #f5b82e;padding:0;background:#0a0f23}
+#pages .card img.card-logo{object-fit:contain}
