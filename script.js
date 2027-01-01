@@ -146,7 +146,9 @@ if (contactForm) {
             contactForm.reset();
         } catch (error) {
             console.error("Contact form error:", error);
-            if (statusDiv) statusDiv.innerHTML = "❌ Failed to send. Please try again.";
+            if (statusDiv) statusDiv.innerHTML = /activ/i.test(error.message || "")
+                ? "📧 Activation email sent — please click Activate Form in the inbox, then send again."
+                : "❌ Failed to send. Please try again.";
         } finally {
             if (button) { button.disabled = false; button.textContent = "Send Message"; }
         }
