@@ -39,47 +39,6 @@ revealItems.forEach(item => {
 });
 
 // ===============================
-// Back To Top Button
-// ===============================
-const topBtn = document.createElement("button");
-topBtn.innerHTML = "↑";
-topBtn.id = "topBtn";
-document.body.appendChild(topBtn);
-
-topBtn.style.cssText = `
-position:fixed;
-bottom:30px;
-right:35px;
-width:50px;
-height:50px;
-border:none;
-border-radius:50%;
-background:#fff;
-color:#000;
-font-size:22px;
-cursor:pointer;
-display:none;
-box-shadow:0 0 15px rgba(255,255,255,.25);
-z-index:999;
-transition:.3s;
-`;
-
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 300) {
-        topBtn.style.display = "block";
-    } else {
-        topBtn.style.display = "none";
-    }
-});
-
-topBtn.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-
-// ===============================
 // Typing Effect
 // ===============================
 const texts = [
