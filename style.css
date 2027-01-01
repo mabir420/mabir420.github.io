@@ -763,3 +763,49 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 #pages .card{text-align:center}
 #pages .card img.card-logo,#pages .card img.card-profile{width:96px!important;height:96px!important;max-width:96px!important;object-fit:cover;border-radius:50%!important;margin:0 auto 14px!important;display:block!important;border:2px solid #f5b82e;padding:0;background:#0a0f23}
 #pages .card img.card-logo{object-fit:contain}
+
+/* ===== PREMIUM 2027 ===== */
+:root{--gold:#f5b82e;--gold2:#ffe29a;--gold3:#b8860b;--bg:#060607;--glass:rgba(255,255,255,.04);--line:rgba(245,184,46,.18)}
+body{font-family:'Poppins','Hind Siliguri',sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(245,184,46,.14),transparent 60%),radial-gradient(700px 500px at -10% 35%,rgba(245,184,46,.07),transparent 60%),var(--bg);background-attachment:fixed}
+::selection{background:var(--gold);color:#000}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0a0a0b}::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold3),var(--gold));border-radius:8px}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));z-index:10002;box-shadow:0 0 12px rgba(245,184,46,.8)}
+header{background:rgba(6,6,7,.72)!important;backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line);padding:16px 8%}
+.logo{font-family:'Playfair Display',serif;font-size:32px;letter-spacing:4px;background:linear-gradient(120deg,var(--gold3),var(--gold) 45%,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links a{position:relative;font-size:15px;letter-spacing:.4px;padding:6px 2px}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s ease;border-radius:2px}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+section{padding:110px 8%;position:relative}
+section>h2,.bilingual-heading,.gallery h1,.about h1{font-family:'Playfair Display','Hind Siliguri',serif;font-size:clamp(28px,4vw,42px)!important;letter-spacing:1px;background:linear-gradient(120deg,#fff 20%,var(--gold2) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:18px}
+section>h2::after{content:"";display:block;width:72px;height:3px;margin:16px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero{min-height:100svh}
+.heroText h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,68px);line-height:1.12;background:linear-gradient(120deg,#fff 30%,var(--gold2) 70%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroText p{font-size:17px;max-width:560px}
+.btn{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 10px 30px rgba(245,184,46,.35);border:none}
+.btn:hover{box-shadow:0 16px 40px rgba(245,184,46,.5);transform:translateY(-3px)}
+.btn2{backdrop-filter:blur(8px);background:rgba(245,184,46,.06)}
+.heroImage img{border:none;padding:6px;background:conic-gradient(from var(--a,0deg),var(--gold3),var(--gold2),var(--gold),var(--gold3));box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 60px rgba(245,184,46,.25);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-14px)}}
+.card,.project-card,.photo-card,.event{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s,box-shadow .45s}
+.card::before,.project-card::before,.photo-card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,226,154,.14) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
+.card:hover::before,.project-card:hover::before,.photo-card:hover::before{transform:translateX(120%)}
+.card:hover,.project-card:hover,.photo-card:hover{transform:translateY(-10px);border-color:rgba(245,184,46,.55);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 35px rgba(245,184,46,.15)}
+.card i{text-shadow:0 0 25px rgba(245,184,46,.55)}
+#pages .card img.card-logo,#pages .card img.card-profile{box-shadow:0 0 0 4px rgba(245,184,46,.15),0 12px 30px rgba(0,0,0,.55)}
+.project-card img,.photo-card img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.project-card:hover img,.photo-card:hover img{transform:scale(1.07)}
+.bar{height:10px;background:rgba(255,255,255,.08)}
+.bar span{background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));box-shadow:0 0 14px rgba(245,184,46,.6)}
+.stats{background:linear-gradient(120deg,rgba(245,184,46,.08),rgba(255,255,255,.02),rgba(245,184,46,.08));border-block:1px solid var(--line);border-radius:28px;margin:0 4%}
+.stat h2{font-family:'Playfair Display',serif;font-size:52px;background:linear-gradient(120deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+#contact-form input,#contact-form textarea{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:16px;backdrop-filter:blur(8px)}
+#contact-form input:focus,#contact-form textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,184,46,.15)}
+#contact-form button{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));box-shadow:0 12px 35px rgba(245,184,46,.35);letter-spacing:.5px}
+.footer{background:linear-gradient(180deg,transparent,rgba(245,184,46,.05));border-top:1px solid var(--line)}
+.footer h2{font-family:'Playfair Display','Hind Siliguri',serif}
+.footer-social-links a{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.footer-social-links a:hover{border-color:var(--gold);box-shadow:0 10px 25px rgba(245,184,46,.25)}
+.whatsapp{box-shadow:0 12px 35px rgba(37,211,102,.45)}
+#backTop{background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 12px 30px rgba(245,184,46,.45)}
+#preloader h1{font-family:'Playfair Display',serif;background:linear-gradient(120deg,var(--gold3),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:900px){section{padding:80px 5%}header{padding:14px 5%}.stats{margin:0}}
