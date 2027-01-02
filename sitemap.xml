@@ -7,8 +7,8 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://ahshanulhoq.com/profile.jpg</image:loc>
-      <image:title>Mohammad Ahshanul Hoq (মোহাম্মদ এহছানুল হক)</image:title>
-      <image:caption>Portrait of Mohammad Ahshanul Hoq, photographer and entrepreneur in Ajman, UAE</image:caption>
+      <image:title>Ahshanul Hoq (এহছানুল হক) — Mohammad Ahshanul Hoq</image:title>
+      <image:caption>Portrait of Ahshanul Hoq (এহছানুল হক), Mohammad Ahshanul Hoq, photographer and entrepreneur in Ajman, UAE</image:caption>
     </image:image>
   </url>
   <url>
@@ -18,7 +18,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://ahshanulhoq.com/profile.jpg</image:loc>
-      <image:title>About Mohammad Ahshanul Hoq</image:title>
+      <image:title>About Ahshanul Hoq (এহছানুল হক)</image:title>
     </image:image>
   </url>
   <url>
@@ -28,7 +28,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://ahshanulhoq.com/photo1.jpg</image:loc>
-      <image:title>Photography by Mohammad Ahshanul Hoq</image:title>
+      <image:title>Photography by Ahshanul Hoq (এহছানুল হক)</image:title>
     </image:image>
   </url>
 </urlset>
