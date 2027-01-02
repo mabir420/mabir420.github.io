@@ -41,7 +41,7 @@ section h2 {
     transition: opacity 0.6s ease, visibility 0.6s ease;
 }
 
-#preloader h1 {
+#preloader .preloader-name {
     font-size: 48px;
     color: #ffb703;
     letter-spacing: 8px;
@@ -807,7 +807,7 @@ section>h2::after{content:"";display:block;width:72px;height:3px;margin:16px aut
 .footer-social-links a:hover{border-color:var(--gold);box-shadow:0 10px 25px rgba(245,184,46,.25)}
 .whatsapp{box-shadow:0 12px 35px rgba(37,211,102,.45)}
 #backTop{background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 12px 30px rgba(245,184,46,.45)}
-#preloader h1{font-family:'Playfair Display',serif;background:linear-gradient(120deg,var(--gold3),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+#preloader .preloader-name{font-family:'Playfair Display',serif;background:linear-gradient(120deg,var(--gold3),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:900px){section{padding:80px 5%}header{padding:14px 5%}.stats{margin:0}}
 
 /* Footer social icons: proper circular icons, no text overflow/overlap */
