@@ -1,4 +1,4 @@
-const CACHE = "maha-site-v2";
+const CACHE = "maha-site-v3";
 const CORE = ["/", "/index.html", "/about.html", "/gallery.html", "/style.css", "/script.js", "/manifest.json", "/favicon.svg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

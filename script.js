@@ -109,7 +109,7 @@ if (galleryImages.length && lightbox && lightboxImg && closeBtn) {
 }
 
 // ===============================
-// Contact Form — direct email via FormSubmit
+// Contact Form — direct email via GForms (FormSubmit.co domain is on hold/offline since 30 Dec 2026)
 // ===============================
 const contactForm = document.getElementById("contact-form");
 const statusDiv = document.getElementById("status");
@@ -126,7 +126,7 @@ if (contactForm) {
         if (button) { button.disabled = true; button.textContent = "Sending..."; }
         if (statusDiv) statusDiv.innerHTML = "Sending...";
         try {
-            const response = await fetch("https://formsubmit.co/ajax/Mdahshanulhoq@gmail.com", {
+            const response = await fetch("https://gforms.org/ajax/Mdahshanulhoq@gmail.com", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", "Accept": "application/json" },
                 body: JSON.stringify({
@@ -135,10 +135,14 @@ if (contactForm) {
                     message: message,
                     _subject: "Website message from " + name,
                     _template: "table",
-                    _captcha: "false"
+                    _url: window.location.href
                 })
             });
             const data = await response.json().catch(() => ({}));
+            if (data.activation) {
+                if (statusDiv) statusDiv.innerHTML = "📧 Activation email sent to Mdahshanulhoq@gmail.com — inbox (spam সহ) থেকে Activate form click করে আবার Send Message দাও।";
+                return;
+            }
             if (!response.ok || !(data.success === true || data.success === "true")) {
                 throw new Error(data.message || "Send failed");
             }
@@ -147,7 +151,7 @@ if (contactForm) {
         } catch (error) {
             console.error("Contact form error:", error);
             if (statusDiv) statusDiv.innerHTML = /activ/i.test(error.message || "")
-                ? "📧 Activation email sent — please click Activate Form in the inbox, then send again."
+                ? "📧 Activation email sent to Mdahshanulhoq@gmail.com — inbox থেকে Activate form click করে আবার Send Message দাও।"
                 : "❌ Failed to send. Please try again.";
         } finally {
             if (button) { button.disabled = false; button.textContent = "Send Message"; }
