@@ -809,3 +809,8 @@ section>h2::after{content:"";display:block;width:72px;height:3px;margin:16px aut
 #backTop{background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 12px 30px rgba(245,184,46,.45)}
 #preloader h1{font-family:'Playfair Display',serif;background:linear-gradient(120deg,var(--gold3),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:900px){section{padding:80px 5%}header{padding:14px 5%}.stats{margin:0}}
+
+/* Footer social icons: proper circular icons, no text overflow/overlap */
+.footer-social-links{flex-wrap:wrap;align-items:center}
+.footer-social-links a{flex:0 0 48px;width:48px;height:48px;overflow:hidden;font-size:22px;line-height:1}
+.footer-social-links a i{display:block;line-height:1;pointer-events:none}
